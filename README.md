@@ -8,9 +8,25 @@ Free, fictional retail migration exercise from the [PSPS Demo Lab](https://psps-
 2. Open `index.html` in your browser. Switch to Bahasa Melayu or 简体中文 at the top.
 3. Open both sample count explanations. **00108** (sage bottle) and **108** (coral bottle) are distinct SKUs. 12 on hand − 4 reserved = 8 for review, not an authorised stock release. Uncounted or mismatched stock stays on hold.
 4. Open the included A4 Code 128 PDF. Print at 100%, not fit-to-page. Scan one isolated card at a time into an empty text editor, not a real POS or spreadsheet. Check the two distinct strings and the rotated label.
-5. If a spreadsheet removes leading zeroes, format a fresh column as Text before entering or importing IDs and repeat with fictional data.
+5. Try the spreadsheet handoff below with the fictional CSV, even without a scanner.
 
 If your browser restricts local file styling or PDF navigation, run `python -m http.server 8000 --bind 127.0.0.1` from this folder and open `http://127.0.0.1:8000`. Stop with Ctrl+C when finished. No internet connection is required.
+
+## Spreadsheet handoff (fictional only)
+
+- **Typing or scanning into a spreadsheet:** prepare a new, empty SKU column as Text before entering the values. First check the scanner in a plain-text editor as described above.
+- **Opening an existing CSV:** keep the original untouched. In desktop Excel, choose Data → From Text/CSV and open Transform Data (or Edit, depending on your version). In Power Query, replace or remove the automatically applied numeric type conversion for the SKU column, then set that column to Text before loading. Check the preview has both `00108` and `108`. Merely formatting the worksheet after import, or displaying padded numbers, cannot demonstrate the original identifiers survived.
+- Use [the disposable fictional CSV](spreadsheet-practice.csv). Save or export a **separate CSV copy**; open that copy in a plain-text editor (not a spreadsheet) and confirm the two exact SKU values still correspond to these counts:
+
+```csv
+SKU,Counted
+00108,2
+108,3
+```
+
+If both become `108`, or a count moves to the wrong SKU, discard the copy and restart from the untouched source. Do not guess missing zeroes. Other spreadsheet apps may have different menus: choose Text for identifiers during import and check the exported file the same way. This two-row exercise is not an inventory file, migration template or POS input.
+
+These instructions follow [Microsoft's import guidance](https://support.microsoft.com/en-us/excel/keeping-leading-zeros-and-large-numbers) and [its explanation of automatic type detection](https://learn.microsoft.com/en-us/power-query/data-types#automatic-detection-of-column-data-type-and-headers). They have not been tested on a desktop Excel installation or real scanner here.
 
 ## Checks
 
