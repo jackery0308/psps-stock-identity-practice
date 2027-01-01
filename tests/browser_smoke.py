@@ -32,11 +32,11 @@ with sync_playwright() as p:
     nextf={"index.html":"ms.html","ms.html":"zh.html","zh.html":"index.html"}[f]
     page.locator(f'nav a[href="{nextf}"]').click()
     assert page.url==origin+nextf
-    assert page.locator('a[href="stock-practice-labels.pdf"]').evaluate("(el)=>el.href")==origin+"stock-practice-labels.pdf"
+    assert page.locator('a[href="stock-practice-labels-scale.pdf"]').evaluate("(el)=>el.href")==origin+"stock-practice-labels-scale.pdf"
     page.close()
    assert not attempted,attempted
    ctx.close()
    print("PASS",origin.split(":")[0],width,"three pages, six keyboard details, localization links, no outside requests")
  b.close()
-assert urllib.request.urlopen(base+"stock-practice-labels.pdf").read()==(ROOT/"stock-practice-labels.pdf").read_bytes()
+assert urllib.request.urlopen(base+"stock-practice-labels-scale.pdf").read()==(ROOT/"stock-practice-labels-scale.pdf").read_bytes()
 serv.shutdown()

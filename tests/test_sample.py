@@ -33,7 +33,7 @@ class SampleTests(unittest.TestCase):
                 self.assertEqual(p.tags.count("details"),2)
                 self.assertIn("connect-src 'none'",s)
                 self.assertIn("form-action 'none'",s)
-                self.assertEqual(set(p.links),{"style.css","index.html","ms.html","zh.html","stock-practice-labels.pdf"})
+                self.assertEqual(set(p.links),{"style.css","index.html","ms.html","zh.html","stock-practice-labels-scale.pdf"})
                 for link in p.links:
                     self.assertTrue((ROOT/link).is_file(),link)
                 for sku in ("00108","108","00109"):
@@ -46,5 +46,9 @@ class SampleTests(unittest.TestCase):
         b=(ROOT/"stock-practice-labels.pdf").read_bytes()
         self.assertTrue(b.startswith(b"%PDF-"))
         self.assertEqual(hashlib.sha256(b).hexdigest(),"8f4826de493e9ba479b6acd572668365fd046a264f0d8db614f4b01244d26580")
+    def test_scale_practice_pdf(self):
+        b=(ROOT/"stock-practice-labels-scale.pdf").read_bytes()
+        self.assertTrue(b.startswith(b"%PDF-"))
+        self.assertEqual(hashlib.sha256(b).hexdigest(),"4e791a1290c4dd60ad6a5ca6a44371bf729ea3ca7942ae4d6bb3945bf5034aba")
 if __name__=="__main__":
     unittest.main()
